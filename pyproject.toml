@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "binance-p2p-rate-fetch"
+version = "0.1.0"
+description = "Agnostic Python library and CLI for Binance P2P exchange rates with exact Decimal precision."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Luis 'Luzzio' Montilla" },
+]
+keywords = ["binance", "p2p", "usdt", "exchange-rates", "ves", "crypto", "currency", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+dependencies = [
+    "requests>=2.31",
+]
+
+[project.urls]
+Homepage = "https://github.com/CtrlLuzzio/binance-p2p-rate-fetch"
+Repository = "https://github.com/CtrlLuzzio/binance-p2p-rate-fetch"
+Issues = "https://github.com/CtrlLuzzio/binance-p2p-rate-fetch/issues"
+
+[project.scripts]
+binance-p2p-rate-fetch = "binance_p2p_rate_fetch.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "ty",
+    "types-requests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/binance_p2p_rate_fetch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = [
+    "live: performs real HTTP requests to Binance P2P endpoints",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.basedpyright]
+typeCheckingMode = "off"
